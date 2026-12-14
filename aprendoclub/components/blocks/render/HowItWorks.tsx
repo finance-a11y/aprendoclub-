@@ -27,6 +27,9 @@ export function HowItWorks({ block }: { block: HowItWorksBlockType }) {
   })
   // Video sin autoplay: la persona decide cuándo reproducirlo y oír la música.
   const isVideo = block.ctaHref?.endsWith('.mp4')
+  // Con video arriba y una captura por tarjeta, cada captura pasa a ser una
+  // fila grande con su texto al lado, alternando.
+  const isRows = isVideo && items.every((item) => item.iconMode === 'image')
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-50px' })
 
@@ -66,8 +69,42 @@ export function HowItWorks({ block }: { block: HowItWorksBlockType }) {
           </p>
         )}
 
-        <div className="mt-12 flex flex-wrap justify-center gap-6">
-          {items.map((item, i) => {
+        {isRows && (
+          <div className="mt-16 flex flex-col gap-12 md:gap-20">
+            {items.map((item, i) => {
+              const media = item.image && typeof item.image === 'object' ? item.image : null
+              return (
+                <div
+                  key={item.id ?? i}
+                  className={`flex flex-col gap-6 md:items-center md:gap-10 ${
+                    i % 2 ? 'md:flex-row-reverse' : 'md:flex-row'
+                  }`}
+                >
+                  {media?.url && (
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[var(--border-card)] md:w-3/5">
+                      <Image
+                        src={media.url}
+                        alt={media.alt ?? item.titulo}
+                        fill
+                        className="object-cover"
+                        unoptimized
+                      />
+                    </div>
+                  )}
+                  <div className="md:w-2/5">
+                    <h3 className="mb-3 text-xl font-bold text-white md:text-2xl">{item.titulo}</h3>
+                    {item.descripcion && (
+                      <p className="leading-relaxed text-gray-400 md:text-lg">{item.descripcion}</p>
+                    )}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        )}
+
+        <div className={isRows ? 'hidden' : 'mt-12 flex flex-wrap justify-center gap-6'}>
+          {!isRows && items.map((item, i) => {
             const isImageMode = item.iconMode === 'image'
             const media =
               isImageMode && item.image && typeof item.image === 'object' ? item.image : null
