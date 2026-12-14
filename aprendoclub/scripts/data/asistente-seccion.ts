@@ -12,7 +12,7 @@ export const seccion = {
       iconMode: 'image',
       archivo: 'asistente-privacidad.avif',
       alt: 'Pantalla inicial de aprendobot con el aviso de que los chats no se guardan',
-      titulo: 'Tu trabajo es privado',
+      titulo: 'Empieza con una pregunta',
       descripcion:
         'No guardamos tus conversaciones ni tus adjuntos. Para responderte, los procesamos con proveedores de IA.',
     },
