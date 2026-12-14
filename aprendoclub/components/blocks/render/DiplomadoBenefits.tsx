@@ -39,7 +39,13 @@ export function DiplomadoBenefits({ block }: { block: DiplomadoBenefitsBlockType
 
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {items.map((benefit, i) => (
-            <BlurFade key={benefit.id ?? i} delay={i * 0.08} isInView={isInView}>
+            <BlurFade
+              key={benefit.id ?? i}
+              delay={i * 0.08}
+              isInView={isInView}
+              // Si el total es impar, la última tarjeta ocupa la fila completa.
+              className="md:last:odd:col-span-2"
+            >
             <div
               className="rounded-2xl border border-[var(--border-card)] bg-[var(--surface-card)] p-6"
             >
