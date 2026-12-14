@@ -25,6 +25,8 @@ export function HowItWorks({ block }: { block: HowItWorksBlockType }) {
     const bImage = b.iconMode === 'image' ? 0 : 1
     return aImage - bImage
   })
+  // Video sin autoplay: la persona decide cuándo reproducirlo y oír la música.
+  const isVideo = block.ctaHref?.endsWith('.mp4')
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-50px' })
 
@@ -42,6 +44,28 @@ export function HowItWorks({ block }: { block: HowItWorksBlockType }) {
           </p>
         )}
 
+        {isVideo && (
+          <video
+            className="mt-10 aspect-video w-full rounded-2xl border border-[var(--border-card)]"
+            src={block.ctaHref ?? undefined}
+            poster={block.ctaHref?.replace(/\.mp4$/, '-poster.avif')}
+            aria-label={block.ctaLabel ?? block.titulo}
+            controls
+            playsInline
+            preload="none"
+            aria-describedby="demo-descripcion"
+          />
+        )}
+        {isVideo && (
+          // Alternativa en texto: el video no tiene voz, solo música.
+          <p id="demo-descripcion" className="sr-only">
+            Video sin voz, con música de fondo. Se escribe @ para mencionar a una coach, se
+            envía una pregunta sobre palabras clave y se recorre la respuesta con sus fuentes.
+            Después se adjunta una imagen y el asistente sugiere cómo mejorar un título y una
+            meta descripción.
+          </p>
+        )}
+
         <div className="mt-12 flex flex-wrap justify-center gap-6">
           {items.map((item, i) => {
             const isImageMode = item.iconMode === 'image'
@@ -53,7 +77,12 @@ export function HowItWorks({ block }: { block: HowItWorksBlockType }) {
                 key={item.id ?? i}
                 delay={i * 0.08}
                 isInView={isInView}
-                className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+                className={
+                  // Con 4 tarjetas, 2x2: evita una huérfana y deja legibles las capturas.
+                  items.length === 4
+                    ? 'w-full md:w-[calc(50%-0.75rem)]'
+                    : 'w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]'
+                }
               >
               <div className="h-full overflow-hidden rounded-2xl border border-[var(--border-card)] bg-[var(--surface-card)]">
                 {isImageMode ? (
@@ -93,7 +122,7 @@ export function HowItWorks({ block }: { block: HowItWorksBlockType }) {
           })}
         </div>
 
-        {block.ctaLabel && block.ctaHref && (
+        {!isVideo && block.ctaLabel && block.ctaHref && (
           <div className="mt-10 text-center">
             <Button
               href={block.ctaHref}
