@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/invitado-especial",
-    images: [{ url: "/invitado-especial/invitados.jpg", width: 1070, height: 607 }],
+    images: [{ url: "/invitado-especial/invitados-2x.webp", width: 2140, height: 1214 }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/invitado-especial/invitados.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/invitado-especial/invitados-2x.webp"] },
 };
 
 export const revalidate = 300;
@@ -73,12 +73,12 @@ export default async function InvitadoEspecialPage() {
             Contar mi tema
           </a>
           <Image
-            src="/invitado-especial/invitados.jpg"
+            src="/invitado-especial/invitados-2x.webp"
             alt="Clases e invitados especiales: profesionales que ya participaron en aprendoclub"
-            width={1070}
-            height={607}
+            width={2140}
+            height={1214}
             priority
-            // Ya viene comprimida: otra pasada del optimizador la emborrona.
+            // Ya viene optimizada (153 KB): otra pasada la emborrona.
             unoptimized
             className="mx-auto mt-12 h-auto w-full max-w-3xl rounded-2xl border border-white/10"
           />
