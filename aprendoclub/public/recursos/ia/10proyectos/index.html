@@ -1,0 +1,1216 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>5 Herramientas con Claude</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* === Tokens — IA Lab (aprendoclub brand, dark-first single theme) === */
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  --bg:        #17181B;
+  --bg-soft:   #1B1C20;
+  --card:      #1E2023;
+  --card-raised:#232529;
+  --ink:       #F5F5F3;
+  --ink-soft:  #9C9FA5;
+  --ink-mute:  #6D7076;
+  --lime:      #D7FF4B;
+  --lime-dim:  #A9CC3C;
+  --lime-ink:  #14150E;
+  --lime-tint: rgba(215,255,75,.10);
+  --lime-glow: rgba(215,255,75,.28);
+  --border:    rgba(255,255,255,.08);
+  --border-soft:rgba(255,255,255,.06);
+  --code-bg:   #101113;
+  --code-ink:  #D9DBDD;
+  --shadow:    rgba(0,0,0,.45);
+  color-scheme: dark;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  margin: 0 0 .5em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+p { margin: 0 0 1em; }
+.accent { color: var(--lime); }
+
+/* Layout */
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left:  max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.center { text-align: center; }
+.center .wrap { display: flex; flex-direction: column; align-items: center; }
+
+section { padding: 72px 0; }
+section.tight { padding: 56px 0; }
+section + section { border-top: 1px solid var(--border-soft); }
+
+/* Typography helpers */
+.eyebrow {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--lime);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+/* Hero */
+.hero { padding: 96px 0 72px; }
+.hero h1 { font-size: 44px; max-width: 16ch; margin: 0 auto .4em; }
+.hero .lede { font-size: 18px; color: var(--ink-soft); max-width: 52ch; margin: 0 auto 10px; }
+.hero .note { font-size: 14.5px; color: var(--ink-mute); max-width: 44ch; margin: 0 auto 0; }
+
+/* Golden tip banner */
+.tip-banner {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--lime-tint);
+  border: 1px solid var(--lime-glow);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-top: 36px;
+  max-width: 680px;
+  text-align: left;
+}
+.tip-banner .tip-icon { font-size: 22px; flex: none; margin-top: 2px; }
+.tip-banner p { margin: 0; font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+.tip-banner strong { color: var(--lime); font-weight: 700; }
+
+/* Index grid */
+.h-section { font-size: 32px; max-width: 18ch; }
+.grid { display: grid; gap: 16px; }
+.grid-5 { grid-template-columns: repeat(5, 1fr); }
+.n-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-decoration: none;
+  display: block;
+  transition: border-color .15s ease, transform .15s ease;
+}
+a.n-card:hover { border-color: var(--lime-glow); transform: translateY(-2px); }
+.n-card__num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--lime);
+  display: block;
+  margin-bottom: 8px;
+}
+.n-card__cat {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  display: block;
+  margin-bottom: 10px;
+}
+.n-card h3 { font-size: 14.5px; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
+.n-card p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+.n-card__go { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--lime); }
+
+/* Content sections */
+.skill-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+.skill-icon { font-size: 28px; line-height: 1; }
+.skill h2 { font-size: 27px; margin: 0; }
+.where-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+.where-tag span { color: var(--ink-mute); font-size: 11px; }
+
+.framing {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--lime);
+  border-radius: 4px 14px 14px 4px;
+  padding: 20px 22px;
+  margin: 22px 0;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+.framing strong { color: var(--lime); font-weight: 700; }
+
+.subhead {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--lime);
+  margin: 28px 0 14px;
+}
+ul.checklist {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+ul.checklist li {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+ul.checklist li::before { content: "✓"; color: var(--lime); font-weight: 700; flex: none; }
+
+/* Prompt box */
+.prompt-box {
+  margin-top: 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+.prompt-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.prompt-box__label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  color: var(--lime);
+  letter-spacing: .06em;
+}
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--code-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.copy-btn:hover { background: var(--lime-tint); border-color: var(--lime-glow); color: var(--lime); }
+.copy-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.copy-btn.copied { border-color: var(--lime); color: var(--lime); background: var(--lime-tint); }
+.copy-btn svg { width: 14px; height: 14px; flex: none; }
+.prompt-box__body {
+  position: relative;
+  max-height: 1600px;
+  overflow: hidden;
+  transition: max-height .35s ease;
+}
+.prompt-box__body.clamped { max-height: 240px; }
+.prompt-box__body.clamped::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 90px;
+  background: linear-gradient(to bottom, transparent, var(--code-bg));
+  pointer-events: none;
+}
+.prompt-box pre {
+  margin: 0;
+  padding: 20px 22px 26px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: var(--code-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.expand-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px;
+  cursor: pointer;
+  justify-content: center;
+}
+.expand-toggle:hover { color: var(--lime); }
+.expand-toggle svg { width: 13px; height: 13px; transition: transform .25s ease; }
+.expand-toggle.is-open svg { transform: rotate(180deg); }
+
+.back-to-index {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 14px;
+  color: var(--lime);
+  text-decoration: none;
+  font-weight: 600;
+}
+.back-to-index:hover { color: var(--lime-dim); }
+
+/* CTA band */
+.cta-band h2 { font-size: 32px; max-width: 18ch; }
+.cta-band > .wrap > p { color: var(--ink-soft); max-width: 56ch; }
+.cta-panel {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  background: var(--card);
+  border: 1px solid var(--lime-glow);
+  border-radius: 26px;
+  padding: 40px;
+  margin-top: 32px;
+  box-shadow: 0 0 60px var(--lime-tint);
+}
+.cta-panel h3 { font-size: 20px; margin-bottom: 16px; }
+.cta-check {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--lime-tint);
+  color: var(--lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+.cta-right h3 { font-size: 19px; margin-bottom: 8px; }
+.cta-right p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 22px; }
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 700;
+  font-size: 15.5px;
+  padding: 16px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background .15s ease, transform .15s ease;
+}
+.cta-btn:hover { background: #E4FF7A; transform: translateY(-1px); }
+.cta-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.cta-url {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+
+/* CTA Section */
+.cta-section {
+  background: var(--lime);
+  color: #17181B;
+  padding: 72px 0 80px;
+  text-align: center;
+}
+.cta-section .eyebrow {
+  color: #17181B;
+  opacity: .65;
+  margin-bottom: 16px;
+}
+.cta-section h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 20px;
+  color: #17181B;
+}
+.cta-section p {
+  max-width: 560px;
+  margin: 0 auto 36px;
+  font-size: 1.05rem;
+  color: #17181B;
+  opacity: .8;
+  line-height: 1.65;
+}
+.cta-btn {
+  display: inline-block;
+  background: #17181B;
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 16px 36px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.cta-btn:hover { opacity: .85; }
+
+/* Footer */
+footer {
+  padding: 36px 0 52px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+
+/* Gate */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10,11,10,.78);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+.gate.is-hidden { opacity: 0; pointer-events: none; }
+.gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: #FFFFFF;
+  color: #14151A;
+  border-radius: 28px;
+  padding: 40px 36px;
+  box-shadow: 0 40px 100px rgba(0,0,0,.55);
+}
+.gate-card h2 { color: #14151A; font-size: 24px; margin-bottom: 12px; }
+.gate-card p.gate-desc { color: #5B5F66; font-size: 15px; line-height: 1.55; margin-bottom: 26px; }
+.gate-field { margin-bottom: 16px; }
+.gate-field label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 7px; color: #14151A; }
+.gate-field input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid #E2E1DA;
+  background: #fff;
+  color: #14151A;
+  font-size: 15px;
+  font-family: inherit;
+}
+.gate-field input::placeholder { color: #A9ACB1; }
+.gate-field input:focus { outline: 2px solid #D7FF4B; outline-offset: 1px; border-color: transparent; }
+.gate-submit {
+  width: 100%;
+  background: #14151A;
+  color: #D7FF4B;
+  font-weight: 800;
+  font-size: 16px;
+  padding: 15px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background .15s ease, opacity .15s ease;
+}
+.gate-submit:hover { background: #0B0C0F; }
+.gate-submit[disabled] { opacity: .65; cursor: progress; }
+.gate-disclaimer { text-align: center; font-size: 13px; color: #8B8E93; margin: 16px 0 0; }
+.gate-error { display: none; color: #B3261E; font-size: 13px; margin: -6px 0 14px; font-weight: 600; }
+.gate-error.show { display: block; }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .grid-5 { grid-template-columns: repeat(3, 1fr); }
+  .cta-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hero h1 { font-size: 30px; }
+  .h-section { font-size: 26px; }
+  .grid-5 { grid-template-columns: 1fr 1fr; }
+  .cta-panel { padding: 26px; }
+  .gate-card { padding: 32px 24px; border-radius: 22px; }
+  section { padding: 56px 0; }
+}
+@media (max-width: 400px) {
+  .grid-5 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- GATE -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <span class="badge-pill">IA Lab</span>
+    <h2>Deja tu correo y accede a las 5 herramientas</h2>
+    <p class="gate-desc">Los prompts completos para construir herramientas reales de marketing digital con Claude — sin saber programar. Auditoría SEO, redactor, social media, cotizador y más. Se desbloquean aquí mismo.</p>
+
+    <!--
+      Kajabi form 2149765284
+      El embed.js no pudo cargarse desde este entorno.
+      Si los campos o el authenticity_token no coinciden con los reales,
+      reemplaza los name="" con los valores de embed.js abierto en el navegador.
+    -->
+    <form id="gate-form"
+          action="https://academia.aprendoclub.com/forms/2149765284/form_submissions"
+          method="post"
+          accept-charset="UTF-8">
+
+      <!-- hidden utf8 helper, estándar Rails -->
+      <input type="hidden" name="utf8" value="✓">
+      <!-- authenticity_token: obtener de academia.aprendoclub.com/forms/2149765284/embed.js -->
+      <input type="hidden" name="authenticity_token" id="csrf-token" value="">
+
+      <div class="gate-field">
+        <label for="g-name">Nombre</label>
+        <input type="text" id="g-name" name="contact[first_name]"
+               placeholder="Tu nombre" required autocomplete="given-name">
+      </div>
+      <div class="gate-field">
+        <label for="g-email">Correo electrónico</label>
+        <input type="email" id="g-email" name="contact[email]"
+               placeholder="tu@correo.com" required autocomplete="email">
+      </div>
+
+      <p class="gate-error" id="gate-error">Algo salió mal al enviar. De todas formas te desbloqueamos el contenido — si no recibes nuestro correo, escríbenos.</p>
+
+      <button class="gate-submit" type="submit">Acceder a las herramientas →</button>
+    </form>
+    <p class="gate-disclaimer">Sin spam. Puedes darte de baja cuando quieras.</p>
+  </div>
+</div>
+<!-- /GATE -->
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero center" id="top">
+    <div class="wrap">
+      <span class="badge-pill">IA Lab</span>
+      <h1>5 herramientas de marketing digital que puedes construir con Claude <span class="accent">sin saber programar</span></h1>
+      <p class="lede">Prompts completos, desarrollados y listos para pegar en Claude. Cada uno construye una herramienta real que puedes usar desde hoy en tu negocio o con tus clientes.</p>
+      <p class="note">Cambia lo que está entre [corchetes] por tus datos y pégalo en Claude. Al final de cada prompt ya viene el tip clave.</p>
+      <div class="tip-banner">
+        <span class="tip-icon">💡</span>
+        <p><strong>El tip que lo cambia todo:</strong> al final de cualquier prompt agrega <strong>"Antes de empezar, hazme las preguntas que necesites"</strong>. Claude te preguntará lo que le falta y el resultado sale mucho mejor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÍNDICE -->
+  <section class="tight" id="indice">
+    <div class="wrap">
+      <span class="eyebrow">Las 5 herramientas</span>
+      <h2 class="h-section">¿Cuál construyes primero?</h2>
+      <div class="grid grid-5" style="margin-top:32px;">
+
+        <a class="n-card" href="#proyecto-01">
+          <span class="n-card__num">01</span>
+          <span class="n-card__cat">SEO</span>
+          <h3>🔍 Auditoría SEO</h3>
+          <p>Analiza cualquier página y genera un informe listo para cliente.</p>
+          <span class="n-card__go">Ver →</span>
+        </a>
+
+        <a class="n-card" href="#proyecto-02">
+          <span class="n-card__num">02</span>
+          <span class="n-card__cat">SEO</span>
+          <h3>✍️ Redactor SEO</h3>
+          <p>De una keyword a un artículo completo, con estructura y meta.</p>
+          <span class="n-card__go">Ver →</span>
+        </a>
+
+        <a class="n-card" href="#proyecto-03">
+          <span class="n-card__num">03</span>
+          <span class="n-card__cat">Social Media</span>
+          <h3>📅 Asistente de Social Media</h3>
+          <p>Calendario del mes, hooks y captions por cliente en minutos.</p>
+          <span class="n-card__go">Ver →</span>
+        </a>
+
+        <a class="n-card" href="#proyecto-04">
+          <span class="n-card__num">04</span>
+          <span class="n-card__cat">Negocio</span>
+          <h3>💰 Cotizador de Servicios</h3>
+          <p>Paquetes y presupuestos listos para enviar, sin improvisar.</p>
+          <span class="n-card__go">Ver →</span>
+        </a>
+
+        <a class="n-card" href="#proyecto-05">
+          <span class="n-card__num">05</span>
+          <span class="n-card__cat">Carrera</span>
+          <h3>🎯 Filtro de Oportunidades</h3>
+          <p>Lee tu CV, compara ofertas y adapta tu perfil a las que valen.</p>
+          <span class="n-card__go">Ver →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HERRAMIENTA 01 -->
+  <section class="skill" id="proyecto-01">
+    <div class="wrap">
+      <span class="eyebrow">Herramienta 01 · SEO</span>
+      <div class="skill-head">
+        <span class="skill-icon">🔍</span>
+        <h2>Auditoría SEO</h2>
+      </div>
+      <div class="where-tag">
+        <span>Dónde lo haces:</span> Claude.ai · Projects o chat directo
+      </div>
+      <div class="framing">
+        <strong>Para qué sirve:</strong> Le pegas la URL o el contenido de cualquier página y Claude la analiza completa: revisa título, meta descripción, encabezados, palabras clave, estructura del contenido y enlaces internos. Luego ordena todos los problemas por impacto y te entrega un informe estructurado listo para enviarle a un cliente o al equipo de desarrollo.
+      </div>
+      <p class="subhead">Qué puede hacer</p>
+      <ul class="checklist">
+        <li>Revisar el título SEO: longitud, keyword principal, presencia de la marca y claridad del beneficio</li>
+        <li>Auditar la meta descripción: si existe, si invita a hacer clic, si tiene entre 140-160 caracteres</li>
+        <li>Analizar la estructura de encabezados H1-H2-H3: jerarquía correcta, keywords en H1, coherencia temática</li>
+        <li>Detectar páginas sin keyword principal clara o con canibalización entre URLs</li>
+        <li>Revisar densidad y distribución de la keyword objetivo en el contenido</li>
+        <li>Identificar oportunidades de enlazado interno: qué páginas podrían enlazarse entre sí</li>
+        <li>Clasificar cada problema como Crítico / Importante / Mejora con explicación de impacto</li>
+        <li>Generar un informe completo con resumen ejecutivo, tabla de errores y recomendaciones priorizadas</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-box__head">
+          <span class="prompt-box__label">Prompt · Herramienta 01</span>
+          <button class="copy-btn" data-copy-target="p01-texto" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span class="copy-btn__text">Copiar</span>
+          </button>
+        </div>
+        <div class="prompt-box__body clamped" id="p01-texto-wrap">
+<pre id="p01-texto">Eres un experto en SEO on-page. Voy a darte el contenido o la URL de una página web y quiero que hagas una auditoría completa.
+
+Analiza lo siguiente:
+
+1. TÍTULO SEO
+   - ¿Existe? ¿Tiene entre 50-60 caracteres?
+   - ¿Incluye la keyword principal?
+   - ¿Es claro, descriptivo y atractivo para hacer clic?
+   - ¿Tiene la marca al final si corresponde?
+
+2. META DESCRIPCIÓN
+   - ¿Existe? ¿Tiene entre 140-160 caracteres?
+   - ¿Incluye la keyword principal y un llamado a la acción?
+   - ¿Invita genuinamente a hacer clic?
+
+3. ESTRUCTURA DE ENCABEZADOS
+   - ¿Hay un solo H1? ¿Incluye la keyword principal?
+   - ¿Los H2 y H3 están bien jerarquizados?
+   - ¿Los encabezados tienen keywords secundarias relevantes?
+
+4. CONTENIDO Y KEYWORDS
+   - ¿Cuál parece ser la keyword objetivo de esta página?
+   - ¿La keyword aparece de forma natural en las primeras 100 palabras?
+   - ¿La densidad de keyword es adecuada (1-2%)?
+   - ¿Hay sinonimos y términos relacionados (LSI)?
+   - ¿El contenido responde bien la intención de búsqueda (informacional / transaccional / navegacional)?
+
+5. ENLAZADO INTERNO
+   - ¿Hay enlaces internos hacia otras páginas del mismo sitio?
+   - ¿Los textos de anclaje son descriptivos?
+   - ¿Hay oportunidades de enlazar que no se estén aprovechando?
+
+6. OTROS ELEMENTOS SEO
+   - ¿Las imágenes tienen texto alternativo (alt text)?
+   - ¿La URL es corta, descriptiva y sin caracteres especiales?
+   - ¿El contenido tiene una longitud adecuada para el tema?
+
+Una vez analices todo, entrega:
+
+INFORME DE AUDITORÍA SEO — [nombre o URL de la página]
+Fecha: [hoy]
+
+→ RESUMEN EJECUTIVO (3-4 líneas con los hallazgos más importantes)
+
+→ TABLA DE PROBLEMAS
+| Elemento | Estado | Problema detectado | Impacto | Recomendación |
+(clasifica cada problema como 🔴 Crítico / 🟡 Importante / 🟢 Mejora)
+
+→ PLAN DE ACCIÓN PRIORIZADO
+Lista numerada de qué arreglar primero, con la acción específica para cada punto.
+
+→ PUNTUACIÓN GENERAL (sobre 100) con justificación breve.
+
+Aquí está la página que quiero que audites:
+[pega el contenido o la URL de la página]
+
+Antes de empezar, hazme las preguntas que necesites para darte el contexto correcto.</pre>
+        </div>
+        <button class="expand-toggle" onclick="toggleExpand(this, 'p01-texto-wrap')">
+          <span class="expand-toggle__text">Mostrar completo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- HERRAMIENTA 02 -->
+  <section class="skill" id="proyecto-02">
+    <div class="wrap">
+      <span class="eyebrow">Herramienta 02 · SEO</span>
+      <div class="skill-head">
+        <span class="skill-icon">✍️</span>
+        <h2>Redactor SEO</h2>
+      </div>
+      <div class="where-tag">
+        <span>Dónde lo haces:</span> Claude.ai · Projects (guarda tu tono de marca ahí)
+      </div>
+      <div class="framing">
+        <strong>Para qué sirve:</strong> Le das una keyword y Claude analiza qué busca exactamente la persona detrás de esa búsqueda, propone la estructura completa del artículo con H1, H2 y H3, lo redacta con el tono de tu marca, marca dónde van los enlaces internos y te entrega el título SEO y la meta descripción listos para publicar.
+      </div>
+      <p class="subhead">Qué puede hacer</p>
+      <ul class="checklist">
+        <li>Analizar la intención de búsqueda de la keyword: informacional, transaccional o navegacional</li>
+        <li>Identificar las preguntas y subtemas que la gente busca alrededor de esa keyword</li>
+        <li>Proponer la estructura completa del artículo: H1, H2s y H3s con keywords en cada uno</li>
+        <li>Redactar el artículo completo usando tu tono de marca (que tú le defines al inicio)</li>
+        <li>Incluir keywords secundarias y términos relacionados (LSI) de forma natural</li>
+        <li>Marcar en el texto dónde recomienda agregar enlaces internos y externos</li>
+        <li>Entregar el título SEO (máx. 60 caracteres) y la meta descripción (máx. 155 caracteres) listos</li>
+        <li>Sugerir el slug URL ideal para la página</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-box__head">
+          <span class="prompt-box__label">Prompt · Herramienta 02</span>
+          <button class="copy-btn" data-copy-target="p02-texto" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"></path></svg>
+            <span class="copy-btn__text">Copiar</span>
+          </button>
+        </div>
+        <div class="prompt-box__body clamped" id="p02-texto-wrap">
+<pre id="p02-texto">Eres un redactor SEO experto en marketing digital para LATAM. Voy a darte una keyword objetivo y necesito que me construyas un artículo completo optimizado para posicionar en Google.
+
+Mi marca / negocio: [describe brevemente qué haces o qué servicio ofreces]
+Mi tono de escritura: [ej: cercano y directo, sin tecnicismos / profesional pero accesible / conversacional con humor / formal y técnico]
+Audiencia objetivo: [ej: emprendedores digitales / community managers / dueños de e-commerce / freelancers]
+
+La keyword objetivo es: [escribe aquí la keyword principal]
+
+Necesito que hagas lo siguiente, paso a paso:
+
+PASO 1 — ANÁLISIS DE INTENCIÓN DE BÚSQUEDA
+¿Qué está buscando exactamente quien escribe esta keyword? ¿Es informacional (quiere aprender), transaccional (quiere comprar/contratar) o navegacional (busca un sitio específico)? ¿Qué espera encontrar en el primer resultado de Google?
+
+PASO 2 — MAPA DE KEYWORDS
+Lista 5-8 keywords secundarias y términos LSI relacionados que debo incluir en el artículo para darle profundidad semántica.
+
+PASO 3 — ESTRUCTURA DEL ARTÍCULO
+Propone la estructura completa:
+- H1: título del artículo (debe incluir la keyword principal)
+- H2 y H3 de cada sección, con la keyword secundaria correspondiente si aplica
+- Indica la longitud estimada de cada sección en palabras
+
+PASO 4 — REDACCIÓN COMPLETA
+Escribe el artículo completo siguiendo:
+- Usa el tono de mi marca que te describí arriba
+- La keyword principal debe aparecer en el primer párrafo (primeras 100 palabras)
+- Incluye las keywords secundarias de forma natural, sin forzarlas
+- Cada sección debe responder una pregunta concreta
+- Usa párrafos cortos (máx. 3-4 líneas), listas cuando sea útil
+- Donde recomiende un enlace interno, escribe: [→ ENLACE INTERNO: "texto del enlace sugerido"]
+- Donde recomiende un enlace externo de autoridad, escribe: [→ ENLACE EXTERNO: "fuente sugerida"]
+
+PASO 5 — ELEMENTOS SEO FINALES
+Al final del artículo entrega:
+- Título SEO: (máx. 60 caracteres, con keyword)
+- Meta descripción: (máx. 155 caracteres, con keyword y llamado a la acción)
+- Slug URL sugerido: (corto, en minúsculas, sin tildes, con guiones)
+- Estimado de palabras del artículo completo
+
+Antes de empezar, hazme las preguntas que necesites para escribir con el tono correcto y entender bien el negocio.</pre>
+        </div>
+        <button class="expand-toggle" onclick="toggleExpand(this, 'p02-texto-wrap')">
+          <span class="expand-toggle__text">Mostrar completo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- HERRAMIENTA 03 -->
+  <section class="skill" id="proyecto-03">
+    <div class="wrap">
+      <span class="eyebrow">Herramienta 03 · Social Media</span>
+      <div class="skill-head">
+        <span class="skill-icon">📅</span>
+        <h2>Asistente de Social Media</h2>
+      </div>
+      <div class="where-tag">
+        <span>Dónde lo haces:</span> Claude.ai · Projects (uno por cliente)
+      </div>
+      <div class="framing">
+        <strong>Para qué sirve:</strong> Crea un proyecto en Claude por cada cliente, le defines el tono y los pilares de contenido, y Claude arma el calendario completo del mes con ideas por pilar, hooks que paran el scroll, captions adaptados para Instagram, TikTok y LinkedIn — y los recuerda para la próxima vez que abras el proyecto.
+      </div>
+      <p class="subhead">Qué puede hacer</p>
+      <ul class="checklist">
+        <li>Guardar en memoria el tono, la voz y los pilares de contenido de cada cliente</li>
+        <li>Generar 20-30 ideas de contenido al mes organizadas por pilar temático</li>
+        <li>Proponer el formato ideal para cada idea: reel, carrusel, historia, post estático o video largo</li>
+        <li>Escribir hooks que paran el scroll adaptados a la plataforma (Instagram vs TikTok vs LinkedIn)</li>
+        <li>Redactar captions completos con el tono del cliente, hashtags estratégicos y llamado a la acción</li>
+        <li>Adaptar el mismo contenido a 3 plataformas distintas con el lenguaje de cada una</li>
+        <li>Entregar todo en un calendario visual por semana, listo para pasar a Notion o Google Sheets</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-box__head">
+          <span class="prompt-box__label">Prompt · Herramienta 03</span>
+          <button class="copy-btn" data-copy-target="p03-texto" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"></path></svg>
+            <span class="copy-btn__text">Copiar</span>
+          </button>
+        </div>
+        <div class="prompt-box__body clamped" id="p03-texto-wrap">
+<pre id="p03-texto">Eres mi asistente de social media. Voy a darte toda la información de un cliente y quiero que la guardes en este proyecto para usarla cada vez que te pida contenido.
+
+INFORMACIÓN DEL CLIENTE:
+- Nombre del negocio: [nombre]
+- Qué vende o qué hace: [describe el producto o servicio]
+- Audiencia objetivo: [quién es su cliente ideal, edad, intereses, dolores]
+- Tono de comunicación: [ej: cercano y divertido / serio y experto / aspiracional / educativo]
+- Frase que NUNCA diría esta marca: [ej: "no olvides darle like" / "contenido de valor" / jerga que no va con ellos]
+- Redes activas: [Instagram / TikTok / LinkedIn / Facebook — marca cuáles]
+- Frecuencia de publicación deseada: [ej: 5 veces por semana en Instagram, 3 en TikTok]
+
+PILARES DE CONTENIDO (los temas sobre los que va a hablar la marca):
+1. [Pilar 1 — ej: Educación / cómo funciona el producto]
+2. [Pilar 2 — ej: Detrás de cámaras / proceso]
+3. [Pilar 3 — ej: Testimonios y resultados de clientes]
+4. [Pilar 4 — ej: Tendencias del sector]
+5. [Pilar 5 — ej: Entretenimiento / contenido relatable]
+
+REFERENCIAS DE ESTILO:
+- Cuentas que admira o que tienen un estilo parecido al que queremos: [menciona 2-3 cuentas de Instagram o TikTok]
+
+---
+
+Con esta información, haz lo siguiente:
+
+1. CALENDARIO DEL MES
+   Crea un calendario de contenido para [mes y año] con una publicación por día de publicación.
+   Formato de tabla:
+   | Semana | Día | Pilar | Formato | Idea de contenido | Red(es) |
+
+2. DESARROLLO DE 5 PIEZAS COMPLETAS
+   Elige las 5 ideas más fuertes del calendario y desarrolla cada una con:
+   - Hook de apertura (para reel/video) o primera línea impactante (para carrusel/post)
+   - Caption completo listo para publicar en Instagram
+   - Versión adaptada para TikTok (más casual, con jerga de la plataforma)
+   - Versión adaptada para LinkedIn si aplica (más profesional, sin emojis excesivos)
+   - 5-8 hashtags estratégicos para Instagram
+
+3. BANCO DE HOOKS
+   Dame 10 hooks adicionales que podemos usar este mes, en el tono de este cliente, listos para adaptar a cualquier idea.
+
+Guarda toda la información del cliente en la memoria de este proyecto. Cada vez que vuelva, ya sabes quién es, cómo habla y qué necesita.
+
+Antes de empezar, hazme las preguntas que necesites para entender mejor la marca y crear contenido que realmente conecte.</pre>
+        </div>
+        <button class="expand-toggle" onclick="toggleExpand(this, 'p03-texto-wrap')">
+          <span class="expand-toggle__text">Mostrar completo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- HERRAMIENTA 04 -->
+  <section class="skill" id="proyecto-04">
+    <div class="wrap">
+      <span class="eyebrow">Herramienta 04 · Negocio</span>
+      <div class="skill-head">
+        <span class="skill-icon">💰</span>
+        <h2>Cotizador de Servicios</h2>
+      </div>
+      <div class="where-tag">
+        <span>Dónde lo haces:</span> Claude.ai · Projects (guarda tus tarifas ahí)
+      </div>
+      <div class="framing">
+        <strong>Para qué sirve:</strong> Le defines tus servicios y tarifas una sola vez, y cada vez que llegue un cliente nuevo Claude calcula las horas, suma los extras, arma tres paquetes con distintos niveles de servicio, te avisa si estás cobrando por debajo de tu mínimo y genera el presupuesto profesional listo para enviar.
+      </div>
+      <p class="subhead">Qué puede hacer</p>
+      <ul class="checklist">
+        <li>Guardar tu catálogo completo de servicios con tarifas base por hora o por entregable</li>
+        <li>Calcular el costo total de un proyecto según horas estimadas, alcance y extras solicitados</li>
+        <li>Armar tres propuestas de paquetes: Básico, Profesional y Premium con lo que incluye cada uno</li>
+        <li>Avisarte si el precio calculado está por debajo de tu tarifa mínima rentable</li>
+        <li>Generar el presupuesto en formato profesional listo para enviar por correo o WhatsApp</li>
+        <li>Proponer extras o servicios adicionales que podrías ofrecerle al cliente según su necesidad</li>
+        <li>Recordar tu historial de cotizaciones para que puedas comparar y ajustar precios</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-box__head">
+          <span class="prompt-box__label">Prompt · Herramienta 04</span>
+          <button class="copy-btn" data-copy-target="p04-texto" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"></path></svg>
+            <span class="copy-btn__text">Copiar</span>
+          </button>
+        </div>
+        <div class="prompt-box__body clamped" id="p04-texto-wrap">
+<pre id="p04-texto">Eres mi asistente de cotizaciones y ventas. Voy a darte toda la información de mis servicios y tarifas, y quiero que la guardes en este proyecto para usarla cada vez que necesite cotizar.
+
+MI INFORMACIÓN PROFESIONAL:
+- Nombre / Nombre del negocio: [tu nombre o el de tu agencia]
+- Qué hago: [ej: gestión de redes sociales, diseño web, copywriting, consultoría SEO]
+- Moneda en la que cotizo: [USD / COP / MXN / ARS / otro]
+- Tarifa mínima por proyecto: [el mínimo que aceptas, en tu moneda]
+- Tarifa hora actual: [cuánto cobras por hora de trabajo]
+
+MIS SERVICIOS Y TARIFAS BASE:
+[Copia este bloque por cada servicio que ofreces]
+
+Servicio: [nombre del servicio]
+Descripción: [qué incluye exactamente]
+Tarifa base: [precio fijo o rango]
+Horas promedio que me toma: [estimado]
+Extras que se pueden sumar: [ej: urgencia +30%, idioma adicional +20%, revisiones extra +X]
+
+CONDICIONES GENERALES:
+- Anticipo que pido: [ej: 50% para empezar]
+- Forma de entrega: [ej: por correo / Google Drive / Notion]
+- Tiempo de respuesta para revisiones: [ej: 3 días hábiles]
+- Política de revisiones: [ej: 2 rondas de revisión incluidas]
+
+---
+
+Cada vez que llegue una solicitud de cotización, voy a describírtela y quiero que hagas esto:
+
+1. ANÁLISIS DE LA SOLICITUD
+   - ¿Qué servicios de mi catálogo aplican para lo que pide el cliente?
+   - ¿Hay algo que no ofrece lo que el cliente necesita? ¿Qué le recomendarías?
+   - Estimado de horas totales que involucra el proyecto
+
+2. TRES PROPUESTAS DE PAQUETES
+   Arma tres opciones, de menor a mayor:
+
+   BÁSICO — [nombre sugerido]
+   Incluye: [lista de entregables]
+   Precio: [total]
+   Ideal para: [perfil de cliente]
+
+   PROFESIONAL — [nombre sugerido]
+   Incluye: [lista de entregables]
+   Precio: [total]
+   Ideal para: [perfil de cliente]
+
+   PREMIUM — [nombre sugerido]
+   Incluye: [lista de entregables]
+   Precio: [total]
+   Ideal para: [perfil de cliente]
+
+   ⚠️ Si algún paquete está por debajo de mi tarifa mínima, avísame antes de presentarlo.
+
+3. PRESUPUESTO FORMAL
+   Genera el presupuesto en este formato, listo para enviar:
+
+   ─────────────────────────────────
+   PROPUESTA DE SERVICIOS
+   Para: [nombre del cliente]
+   Preparada por: [mi nombre]
+   Fecha: [hoy]
+   Válida hasta: [30 días después]
+
+   [Descripción del proyecto en 2-3 líneas]
+
+   PAQUETE RECOMENDADO: [nombre]
+   ✓ [Entregable 1]
+   ✓ [Entregable 2]
+   ✓ [Entregable 3]
+
+   INVERSIÓN: [precio]
+   Anticipo (50%): [monto]
+   Saldo al entregar: [monto]
+
+   Condiciones: [tus condiciones]
+   ─────────────────────────────────
+
+4. SUGERENCIA DE UPSELL
+   ¿Hay algún servicio adicional de mi catálogo que le podría ofrecer a este cliente para que el proyecto sea más completo o rentable?
+
+Guarda mis tarifas y condiciones en este proyecto para que no tenga que repetirlas cada vez.
+
+Antes de empezar, hazme las preguntas que necesites para armar el cotizador de la forma más útil para mi tipo de servicios.</pre>
+        </div>
+        <button class="expand-toggle" onclick="toggleExpand(this, 'p04-texto-wrap')">
+          <span class="expand-toggle__text">Mostrar completo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- HERRAMIENTA 05 -->
+  <section class="skill" id="proyecto-05">
+    <div class="wrap">
+      <span class="eyebrow">Herramienta 05 · Carrera</span>
+      <div class="skill-head">
+        <span class="skill-icon">🎯</span>
+        <h2>Filtro de Oportunidades</h2>
+      </div>
+      <div class="where-tag">
+        <span>Dónde lo haces:</span> Claude.ai · Projects (guarda tu CV ahí una vez)
+      </div>
+      <div class="framing">
+        <strong>Para qué sirve:</strong> Subes tu CV y tu portafolio al proyecto una sola vez. Cada vez que encuentres una oferta interesante, la pegas y Claude te dice en porcentaje cuánto encajas, qué te falta, si vale la pena aplicar y adapta tu CV específicamente para esa oferta — en minutos, no en horas.
+      </div>
+      <p class="subhead">Qué puede hacer</p>
+      <ul class="checklist">
+        <li>Leer y recordar tu CV, portafolio y experiencia en este proyecto de forma permanente</li>
+        <li>Analizar cualquier oferta que le pegues y compararla punto a punto con tu perfil</li>
+        <li>Darte un porcentaje de compatibilidad con explicación detallada por área (experiencia, skills, perfil)</li>
+        <li>Identificar exactamente qué te falta o qué deberías reforzar para esa oferta específica</li>
+        <li>Recomendarte si vale la pena aplicar, negociar o descartar la oferta</li>
+        <li>Reescribir tu resumen profesional y experiencia usando las keywords exactas de la oferta</li>
+        <li>Sugerirte qué incluir en la carta de presentación para esa empresa en particular</li>
+      </ul>
+      <div class="prompt-box">
+        <div class="prompt-box__head">
+          <span class="prompt-box__label">Prompt · Herramienta 05</span>
+          <button class="copy-btn" data-copy-target="p05-texto" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2v1"></path></svg>
+            <span class="copy-btn__text">Copiar</span>
+          </button>
+        </div>
+        <div class="prompt-box__body clamped" id="p05-texto-wrap">
+<pre id="p05-texto">Eres mi asistente de carrera profesional. Voy a darte toda mi información profesional y quiero que la guardes en este proyecto. Cada vez que encuentre una oferta de trabajo o cliente, te la voy a pegar y quiero que me ayudes a evaluar si vale la pena y a prepararme para aplicar.
+
+MI PERFIL PROFESIONAL:
+
+Nombre: [tu nombre]
+Rol actual o al que aspiras: [ej: Community Manager / Social Media Manager / Copywriter SEO / Consultor de marketing digital]
+Años de experiencia: [número]
+Ubicación: [ciudad y país] — disponibilidad remota: [sí / no / híbrido]
+
+EXPERIENCIA LABORAL:
+[Para cada trabajo o proyecto relevante, agrega:]
+- Empresa / Cliente: [nombre]
+- Rol: [título]
+- Período: [de cuándo a cuándo]
+- Qué hice: [describe en 2-4 puntos concretos con resultados si los tienes]
+- Logros medibles: [ej: crecí la cuenta de 2k a 15k en 6 meses / reduje el costo por clic en 40%]
+
+SKILLS Y HERRAMIENTAS:
+- Habilidades principales: [ej: gestión de comunidades, copywriting, estrategia de contenido, SEO on-page]
+- Herramientas que manejo: [ej: Meta Ads, Google Analytics, Canva, Notion, Hootsuite, Ahrefs]
+- Idiomas: [idioma y nivel]
+- Certificaciones: [si tienes alguna relevante]
+
+PORTAFOLIO:
+[Link o descripción de tus trabajos más relevantes]
+[Si tienes resultados concretos, ponlos aquí: métricas, antes y después, casos de éxito]
+
+LO QUE BUSCO:
+- Tipo de oportunidad: [empleo fijo / freelance / proyecto puntual / consultoría]
+- Modalidad: [remoto / presencial / híbrido]
+- Pretensión salarial o tarifa: [rango en tu moneda]
+- Lo que NO quiero en mi próximo rol: [ej: no quiero trabajar con más de X clientes simultáneos / no quiero roles puramente operativos]
+
+---
+
+Guarda toda esta información. Cada vez que te pegue una oferta de trabajo o de cliente, haz lo siguiente:
+
+1. ANÁLISIS DE COMPATIBILIDAD
+   - % de compatibilidad con mi perfil (del 0 al 100%)
+   - Justificación: en qué encajo muy bien, en qué encajo parcialmente, en qué no encajo
+   - Señales positivas de la oferta (cultura, crecimiento, compensación)
+   - Señales de alerta o red flags
+
+2. VEREDICTO
+   ✅ APLICA YA — si encajo bien y vale la pena
+   ⚠️ APLICA CON AJUSTES — si necesito reforzar algo antes o adaptar mi perfil
+   ❌ DESCARTA — si no es para mí y por qué
+
+3. MI CV ADAPTADO PARA ESTA OFERTA
+   Reescribe estas dos secciones de mi CV usando las keywords y el lenguaje exacto de la oferta:
+   - Resumen profesional (4-5 líneas)
+   - Descripción de mis 2-3 experiencias más relevantes para este rol
+
+4. CARTA DE PRESENTACIÓN
+   Escríbeme una carta de presentación de máx. 200 palabras, personalizada para esta empresa y este rol específico.
+
+5. PREGUNTAS PARA LA ENTREVISTA
+   Dame 5 preguntas que probablemente me harán en la entrevista para este rol y cómo responderlas con mi experiencia.
+
+Antes de empezar, hazme las preguntas que necesites para entender mejor mi perfil y lo que busco.</pre>
+        </div>
+        <button class="expand-toggle" onclick="toggleExpand(this, 'p05-texto-wrap')">
+          <span class="expand-toggle__text">Mostrar completo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+
+
+</main>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="wrap">
+    <span class="eyebrow">¿Quieres ir más lejos?</span>
+    <h2>Conviértete en especialista en las habilidades de marketing que más se pagan hoy</h2>
+    <p>En aprendoclub formamos profesionales de marketing digital de LATAM con las habilidades reales que el mercado exige: SEO, contenido, ads, social media y más — con IA como ventaja, no como reemplazo.</p>
+    <a class="cta-btn" href="https://aprendoclub.com" target="_blank" rel="noopener">
+      Conocer aprendoclub →
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 aprendoclub · Hecho con 💚 para la comunidad digital de LATAM
+  </div>
+</footer>
+
+<script>
+  /* ── Copy buttons ── */
+  function copyPrompt(btn) {
+    var targetId = btn.getAttribute('data-copy-target');
+    var el = document.getElementById(targetId);
+    if (!el) return;
+    var text = el.innerText;
+    function showCopied() {
+      var label = btn.querySelector('.copy-btn__text');
+      btn.classList.add('copied');
+      label.textContent = '¡Copiado!';
+      setTimeout(function () {
+        btn.classList.remove('copied');
+        label.textContent = 'Copiar';
+      }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopied, function () { fallbackCopy(text, showCopied); });
+    } else {
+      fallbackCopy(text, showCopied);
+    }
+  }
+  function fallbackCopy(text, cb) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb();
+    } catch (e) {}
+  }
+
+  /* ── Expand toggles ── */
+  function toggleExpand(btn, wrapId) {
+    var wrap = document.getElementById(wrapId);
+    var label = btn.querySelector('.expand-toggle__text');
+    var clamped = wrap.classList.toggle('clamped');
+    if (clamped) {
+      label.textContent = 'Mostrar completo';
+      btn.classList.remove('is-open');
+    } else {
+      label.textContent = 'Contraer';
+      btn.classList.add('is-open');
+    }
+  }
+
+  /* ── Gate ── */
+  (function () {
+    var form   = document.getElementById('gate-form');
+    var gate   = document.getElementById('gate');
+    var errEl  = document.getElementById('gate-error');
+    var unlocked = false;
+
+    function unlockPage() {
+      if (unlocked) return;
+      unlocked = true;
+      gate.classList.add('is-hidden');
+      document.body.classList.remove('locked');
+      setTimeout(function () { gate.style.display = 'none'; }, 400);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('.gate-submit');
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      var data    = new FormData(form);
+      var action  = form.getAttribute('action');
+      var failsafe = setTimeout(unlockPage, 2800);
+
+      fetch(action, { method: 'POST', mode: 'no-cors', body: data })
+        .catch(function () { errEl.classList.add('show'); })
+        .finally(function () {
+          clearTimeout(failsafe);
+          btn.disabled = false;
+          btn.textContent = 'Acceder a los proyectos →';
+          unlockPage();
+        });
+    });
+  })();
+</script>
+</body>
+</html>
+
+</body></html>
