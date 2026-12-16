@@ -1,6 +1,7 @@
 "use server";
 
 import { createGuestTask, getHorarios, type FieldName } from "./clickup";
+import { notifyTeam } from "./email";
 
 export type FormState = {
   status: "idle" | "ok" | "error";
@@ -84,12 +85,16 @@ export async function submitGuest(_prev: FormState, data: FormData): Promise<For
     .map((key) => `**${LABELS[key]}:** ${key === "horario" ? horario!.name : values[key]}`)
     .join("\n\n");
 
-  const ok = await createGuestTask(values, summary).catch((error) => {
-    console.error("[invitado-especial]", error);
-    return false;
-  });
+  const [saved, emailed] = await Promise.all([
+    createGuestTask(values, summary).catch((error) => {
+      console.error("[invitado-especial]", error);
+      return false;
+    }),
+    notifyTeam(values, summary),
+  ]);
 
-  return ok
+  // Basta con que llegue por una de las dos vías para no perder la propuesta.
+  return saved || emailed
     ? { status: "ok" }
     : {
         status: "error",
