@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/invitado-especial",
-    images: [{ url: "/invitado-especial/invitados.webp", width: 1070, height: 607 }],
+    images: [{ url: "/invitado-especial/invitados.jpg", width: 1070, height: 607 }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/invitado-especial/invitados.webp"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/invitado-especial/invitados.jpg"] },
 };
 
 export const revalidate = 300;
@@ -57,32 +57,35 @@ export default async function InvitadoEspecialPage() {
       <main className="mx-auto max-w-5xl px-6 pb-20">
         <section className="text-center">
           <p className="inline-block rounded-full bg-[var(--primary)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em]">
-            Invitación personal
+            Invitación especial
           </p>
-          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold leading-tight md:text-5xl">
-            Esta página es para ti. Ven como{" "}
-            <span className="box-decoration-clone rounded-md bg-[var(--accent)] px-2 text-black">invitado especial</span>
+          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
+            Da una clase en{" "}
+            <span className="bg-gradient-to-r from-white via-[var(--accent)] to-[var(--primary-light)] bg-clip-text text-transparent">
+              aprendoclub
+            </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-[60ch] text-lg text-white/80">
-            Hola. Nos encantaría que traigas tu tema a aprendoclub y lo compartas en vivo con nuestra
-            comunidad de SEO y marketing.
+          <p className="mx-auto mt-6 max-w-[60ch] text-lg text-white/80 md:text-xl">
+            Esta página es para ti. Nos encantaría que traigas tu tema y lo compartas en vivo con
+            nuestra comunidad de SEO y marketing.
           </p>
           <a href="#formulario" className="mt-8 inline-flex min-h-14 items-center rounded-lg bg-[var(--accent)] px-8 text-lg font-semibold text-black hover:brightness-110">
             Contar mi tema
           </a>
           <Image
-            src="/invitado-especial/invitados.webp"
+            src="/invitado-especial/invitados.jpg"
             alt="Clases e invitados especiales: profesionales que ya participaron en aprendoclub"
             width={1070}
             height={607}
             priority
-            sizes="(min-width: 896px) 848px, 100vw"
-            className="mx-auto mt-12 h-auto w-full max-w-4xl rounded-2xl border border-white/10"
+            // Ya viene comprimida: otra pasada del optimizador la emborrona.
+            unoptimized
+            className="mx-auto mt-12 h-auto w-full max-w-3xl rounded-2xl border border-white/10"
           />
         </section>
 
         <section aria-labelledby="como-funciona" className="mt-20">
-          <h2 id="como-funciona" className="text-center text-3xl font-semibold md:text-4xl">
+          <h2 id="como-funciona" className="text-center text-3xl font-bold md:text-4xl">
             Cómo funciona
           </h2>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
@@ -97,13 +100,13 @@ export default async function InvitadoEspecialPage() {
             ))}
           </ol>
           <p className="mx-auto mt-10 max-w-[60ch] text-center text-lg text-white/80">
-            Somos más de 300 estudiantes y profesionales activos. Aquí debatimos estrategias y
-            compartimos lo que sí funciona. Y queremos escucharte.
+            Somos más de 300 estudiantes y profesionales activos, con muchas ganas de aprender de
+            tu experiencia.
           </p>
         </section>
 
         <section id="formulario" aria-labelledby="formulario-titulo" className="mx-auto mt-20 max-w-3xl scroll-mt-6">
-          <h2 id="formulario-titulo" className="text-center text-3xl font-semibold md:text-4xl">
+          <h2 id="formulario-titulo" className="text-center text-3xl font-bold md:text-4xl">
             Cuéntanos sobre ti
           </h2>
           <p className="mt-3 text-center text-white/80">
