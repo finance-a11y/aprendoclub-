@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEO Skills para Claude Code y otras IAs | aprendoclub</title>
+<meta name="claude:search" content="Página de recursos de aprendoclub que explica en lenguaje simple cómo instalar 30 skills de SEO en español para Claude Code y otras IAs como Cursor, VS Code, GitHub Copilot y OpenAI Codex. Se desbloquea con nombre y correo y trae un paso a paso para copiar y pegar, la primera auditoría, frases listas para pedirle a la IA, el catálogo de skills y preguntas frecuentes. Diseño oscuro con acentos lima, al estilo de un lead magnet o una guía de inicio.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧩</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== Sistema de diseño SEO Lab — NO cambiar salvo pedido explícito ===== */
+  :root{
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    color-scheme:dark;
+
+    --bg:#17181B;
+    --bg-soft:#1B1C20;
+    --card:#1E2023;
+    --card-raised:#232529;
+    --ink:#F5F5F3;
+    --ink-soft:#9C9FA5;
+    --ink-mute:#6D7076;
+    --lime:#D7FF4B;
+    --lime-dim:#A9CC3C;
+    --lime-ink:#14150E;
+    --lime-tint:rgba(215,255,75,.10);
+    --lime-glow:rgba(215,255,75,.28);
+    --border:rgba(255,255,255,.08);
+    --border-soft:rgba(255,255,255,.06);
+    --code-bg:#101113;
+    --code-ink:#D9DBDD;
+    --shadow:rgba(0,0,0,.45);
+  }
+  html{scroll-behavior:smooth; scroll-padding-top:76px;}
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:clip;
+  }
+  body.locked{overflow:hidden;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:'Plus Jakarta Sans', sans-serif; font-weight:800; line-height:1.12; letter-spacing:-.01em; margin:0 0 .5em; color:var(--ink);}
+  p{margin:0 0 1em;}
+  .accent{color:var(--lime);}
+  .wrap{max-width:820px; margin:0 auto; padding:0 24px;}
+  .eyebrow{display:block; font-size:12.5px; font-weight:700; color:var(--lime); letter-spacing:.14em; text-transform:uppercase; margin-bottom:16px;}
+  .badge-pill{display:inline-flex; align-items:center; background:var(--lime); color:var(--lime-ink); font-weight:800; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:8px 16px; border-radius:999px; margin-bottom:20px;}
+  .center{text-align:center;}
+  .center .wrap{display:flex; flex-direction:column; align-items:center;}
+
+  section{padding:72px 0;}
+  section.tight{padding:56px 0;}
+  section + section{border-top:1px solid var(--border-soft);}
+
+  .hero{padding:96px 0 72px;}
+  .hero h1{font-size:44px; max-width:16ch; margin:0 auto .4em;}
+  .hero .lede{font-size:18px; color:var(--ink-soft); max-width:52ch; margin:0 auto 10px;}
+  .hero .note{font-size:14.5px; color:var(--ink-mute); max-width:44ch; margin:0 auto 0;}
+
+  .grid{display:grid; gap:16px;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .n-card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px 22px; text-decoration:none; display:block; transition:border-color .15s ease, transform .15s ease;}
+  a.n-card:hover{border-color:var(--lime-glow); transform:translateY(-2px);}
+  .n-card__num{font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:14px; color:var(--lime); display:block; margin-bottom:12px;}
+  .n-card h3{font-size:17px; font-weight:700; margin:0 0 8px; color:var(--ink);}
+  .n-card p{font-size:14px; color:var(--ink-soft); margin:0;}
+  .n-card__go{margin-top:14px; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--lime);}
+
+  h2.h-section{font-size:32px; max-width:18ch;}
+
+  .skill-head{display:flex; align-items:baseline; gap:14px; margin-bottom:18px;}
+  .skill-icon{font-size:28px; line-height:1;}
+  .skill h2{font-size:27px; margin:0;}
+
+  .framing{background:var(--card); border:1px solid var(--border); border-left:3px solid var(--lime); border-radius:4px 14px 14px 4px; padding:20px 22px; margin:22px 0; font-size:16.5px; color:var(--ink-soft);}
+  .framing strong{color:var(--lime); font-weight:700;}
+
+  .subhead{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--lime); margin:30px 0 14px;}
+  ul.checklist{list-style:none; margin:0 0 8px; padding:0; display:grid; gap:11px;}
+  ul.checklist li{position:relative; padding-left:22px; font-size:15px; color:var(--ink-soft);}
+  ul.checklist li::before{content:"✓"; position:absolute; left:0; top:0; color:var(--lime); font-weight:700;}
+
+  .prompt-box{margin-top:24px; border-radius:16px; overflow:hidden; background:var(--code-bg); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow);}
+  .prompt-box__head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border-soft);}
+  .prompt-box__label{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--lime); letter-spacing:.06em;}
+  .copy-btn{display:inline-flex; align-items:center; gap:7px; background:transparent; border:1px solid var(--border); color:var(--code-ink); font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; cursor:pointer; flex:none; transition:background .15s ease, border-color .15s ease, color .15s ease;}
+  .copy-btn:hover{background:var(--lime-tint); border-color:var(--lime-glow); color:var(--lime);}
+  .copy-btn:focus-visible{outline:2px solid var(--lime); outline-offset:2px;}
+  .copy-btn.copied{border-color:var(--lime); color:var(--lime); background:var(--lime-tint);}
+  .copy-btn svg{width:14px;height:14px;flex:none;}
+  .prompt-box__body{position:relative; max-height:1600px; overflow:hidden; transition:max-height .35s ease;}
+  .prompt-box__body.clamped{max-height:300px;}
+  .prompt-box__body.clamped::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(to bottom, transparent, var(--code-bg)); pointer-events:none;}
+  .prompt-box pre{margin:0; padding:20px 22px 26px; font-family:'IBM Plex Mono', monospace; font-size:12.8px; line-height:1.7; color:var(--code-ink); white-space:pre-wrap; word-break:break-word;}
+  .expand-toggle{display:flex; align-items:center; gap:6px; width:100%; background:var(--bg-soft); color:var(--ink-soft); border:none; border-top:1px solid var(--border-soft); font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; font-weight:600; padding:12px; cursor:pointer; justify-content:center;}
+  .expand-toggle:hover{color:var(--lime);}
+  .expand-toggle svg{width:13px;height:13px; transition:transform .25s ease;}
+  .expand-toggle.is-open svg{transform:rotate(180deg);}
+
+  .back-to-index{display:inline-block; margin-top:30px; font-size:14px; color:var(--lime); text-decoration:none; font-weight:600;}
+  .back-to-index:hover{color:var(--lime-dim);}
+
+  .tip{display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; font-size:14px; margin-top:20px;}
+  .tip p{margin:0; color:var(--ink-soft);}
+  .tip strong{color:var(--lime);}
+  .tip a{color:var(--lime);}
+
+  .cta-band h2{font-size:32px; max-width:18ch;}
+  .cta-band > .wrap > p{color:var(--ink-soft); max-width:56ch;}
+  .cta-panel{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; background:var(--card); border:1px solid var(--lime-glow); border-radius:26px; padding:40px; margin-top:32px; box-shadow:0 0 60px var(--lime-tint);}
+  .cta-panel h3{font-size:20px; margin-bottom:16px;}
+  .cta-check{width:42px;height:42px;border-radius:50%; background:var(--lime-tint); color:var(--lime); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; margin-bottom:16px;}
+  .cta-right h3{font-size:19px; margin-bottom:8px;}
+  .cta-right p{color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;}
+  .cta-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; background:var(--lime); color:var(--lime-ink); font-weight:700; font-size:15.5px; padding:16px 22px; border-radius:999px; text-decoration:none; transition:background .15s ease, transform .15s ease;}
+  .cta-btn:hover{background:#E4FF7A; transform:translateY(-1px);}
+  .cta-btn:focus-visible{outline:2px solid var(--lime); outline-offset:3px;}
+  .cta-url{display:block; text-align:center; margin-top:12px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-mute);}
+
+  footer{padding:36px 0 52px; text-align:center; font-size:13px; color:var(--ink-mute);}
+
+  /* ===== Gate (bloqueo por correo) ===== */
+  .gate{position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(10,11,10,.74); backdrop-filter:blur(16px) saturate(120%); -webkit-backdrop-filter:blur(16px) saturate(120%); opacity:1; transition:opacity .35s ease; overflow-y:auto;}
+  .gate.is-hidden{opacity:0; pointer-events:none;}
+  .gate-card{width:100%; max-width:440px; margin:auto; background:#FFFFFF; color:#14151A; border-radius:28px; padding:40px 36px; box-shadow:0 40px 100px rgba(0,0,0,.55);}
+  .gate-card h2{color:#14151A; font-size:25px; max-width:none; margin-bottom:14px;}
+  .gate-card p.gate-desc{color:#5B5F66; font-size:15px; line-height:1.55; margin-bottom:26px;}
+  .gate-field{margin-bottom:18px;}
+  .gate-field label{display:block; font-weight:700; font-size:13.5px; margin-bottom:8px; color:#14151A;}
+  .gate-field input{width:100%; padding:14px 16px; border-radius:12px; border:1px solid #E2E1DA; background:#fff; color:#14151A; font-size:16px; font-family:inherit;}
+  .gate-field input::placeholder{color:#A9ACB1;}
+  .gate-field input:focus{outline:2px solid var(--lime); outline-offset:1px; border-color:transparent;}
+  .gate-submit{width:100%; background:#14151A; color:var(--lime); font-weight:800; font-size:16px; padding:16px; margin-top:6px; border:none; border-radius:14px; cursor:pointer; transition:background .15s ease, opacity .15s ease;}
+  .gate-submit:hover{background:#0B0C0F;}
+  .gate-submit[disabled]{opacity:.65; cursor:progress;}
+  .gate-disclaimer{text-align:center; font-size:13px; color:#8B8E93; margin:18px 0 0;}
+  .gate-error{display:none; color:#B3261E; font-size:13px; margin:-8px 0 16px; font-weight:600;}
+  .gate-error.show{display:block;}
+
+  /* ===== Componentes de esta pieza (mismos tokens de marca) ===== */
+  .skill .wrap > p:not(.subhead){color:var(--ink-soft); font-size:16px;}
+  .skill .wrap > p a{color:var(--lime);}
+  p code, li code, .framing code, .tip code{font-family:'IBM Plex Mono', monospace; font-size:.86em; background:rgba(255,255,255,.07); color:var(--ink); padding:2px 6px; border-radius:6px; overflow-wrap:anywhere;}
+  .hero .stats{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:30px;}
+  .stat{background:var(--card); border:1px solid var(--border); border-radius:999px; padding:8px 16px; font-size:14px; color:var(--ink-soft);}
+  .stat b{font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--lime); margin-right:5px;}
+  .step{margin-top:36px;}
+  .step-h{display:flex; align-items:center; gap:12px; font-size:19px; margin:0 0 10px;}
+  .step-h span{flex:none; width:32px; height:32px; border-radius:50%; background:var(--lime); color:var(--lime-ink); font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:14px; display:flex; align-items:center; justify-content:center;}
+  .step p{margin:0 0 6px; padding-left:44px; font-size:15.5px; color:var(--ink-soft);}
+  .step .prompt-box{margin:14px 0 0 44px;}
+  .step .prompt-box + .prompt-box{margin-top:12px;}
+  .ask-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:26px;}
+  .ask{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px;}
+  .ask h3{font-size:16px; margin:0 0 10px;}
+  .cmd{position:relative; width:100%; min-height:44px; text-align:left; font-family:'Plus Jakarta Sans', sans-serif; font-size:14.5px; line-height:1.45; color:var(--ink); background:var(--code-bg); border:1px solid var(--border); border-radius:12px; padding:12px 14px; cursor:pointer; overflow-wrap:anywhere; transition:border-color .15s ease;}
+  .cmd:hover{border-color:var(--lime-glow);}
+  .cmd:focus-visible{outline:2px solid var(--lime); outline-offset:2px;}
+  .cmd.copied::after{content:"✓ Copiado"; position:absolute; right:8px; top:8px; background:var(--lime); color:var(--lime-ink); font-weight:700; font-size:11.5px; padding:3px 9px; border-radius:999px;}
+  .groups{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:26px;}
+  .group{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px;}
+  .group h3{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:16px; margin:0 0 12px;}
+  .group h3 span{flex:none; font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; background:var(--lime); color:var(--lime-ink); border-radius:999px; padding:2px 10px;}
+  .group ul{list-style:none; margin:0; padding:0; display:grid; gap:7px;}
+  .group li{position:relative; padding-left:16px; font-size:14px; line-height:1.5; color:var(--ink-soft);}
+  .group li::before{content:""; position:absolute; left:2px; top:.6em; width:6px; height:6px; border-radius:50%; background:var(--lime);}
+  details.faq{background:var(--card); border:1px solid var(--border); border-radius:14px; margin-top:10px;}
+  details.faq summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:44px; padding:15px 18px; font-weight:700; font-size:15px; color:var(--ink);}
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary::after{content:"+"; flex:none; font-family:'IBM Plex Mono', monospace; font-size:18px; line-height:1; color:var(--lime);}
+  details.faq[open] summary::after{content:"−";}
+  details.faq summary:focus-visible{outline:2px solid var(--lime); outline-offset:2px; border-radius:14px;}
+  details.faq p{margin:0; padding:0 18px 16px; font-size:14.5px; color:var(--ink-soft);}
+  details.faq a{color:var(--lime);}
+
+  .compat{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; margin-top:16px;}
+  .compat-label{font-size:13px; color:var(--ink-mute); margin-right:2px;}
+  .tool{font-size:13px; font-weight:600; color:var(--ink); border:1px solid var(--lime-glow); border-radius:999px; padding:5px 12px;}
+  .tools{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px;}
+  .tool-card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px;}
+  .tool-card strong{display:block; color:var(--ink); font-size:15.5px; margin-bottom:4px;}
+  .tool-card span{display:block; color:var(--ink-soft); font-size:14px; line-height:1.5;}
+  .tool-card.is-main{border-color:var(--lime-glow); box-shadow:0 0 30px var(--lime-tint);}
+  .other-ai{background:var(--card); border:1px solid var(--lime-glow); border-radius:20px; padding:26px; margin-top:40px;}
+  .other-ai h3{font-size:19px; margin:0 0 10px;}
+  .other-ai p{color:var(--ink-soft); font-size:15.5px; margin:0 0 12px;}
+  .other-ai ul.checklist{margin:4px 0 4px;}
+  .other-ai strong{color:var(--ink);}
+  .other-ai .prompt-box{margin-top:14px;}
+  .other-ai .prompt-box + .prompt-box{margin-top:12px;}
+  @media (max-width:860px){.groups{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:760px){.cta-panel{grid-template-columns:1fr;}}
+  @media (max-width:640px){
+    .hero h1{font-size:32px;} h2.h-section{font-size:26px;}
+    .grid-3{grid-template-columns:1fr;} .grid-4{grid-template-columns:1fr 1fr;}
+    .cta-panel{padding:26px;} .gate-card{padding:32px 26px; border-radius:22px;}
+    .skill h2{font-size:23px;}
+    .step p{padding-left:0;} .step .prompt-box{margin-left:0;}
+    .ask-grid, .groups, .tools{grid-template-columns:minmax(0,1fr);}
+    .other-ai{padding:20px;}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<!--
+  GATE — formulario real de Kajabi para SEO (form 2149717291), reconstruido a mano
+  con los mismos campos del embed: academia.aprendoclub.com/forms/2149717291/embed.js
+-->
+<div class="gate" id="gate">
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <span class="badge-pill">SEO Lab</span>
+    <h2 id="gate-title">Deja tu correo y accede a las 30 SEO Skills para Claude Code y otras IAs</h2>
+    <p class="gate-desc">La guía paso a paso para instalarlas, hacer tu primera auditoría y saber qué pedirle a Claude. Se desbloquea aquí mismo, sin salir de la página.</p>
+
+    <form id="gate-form" action="https://academia.aprendoclub.com/forms/2149717291/form_submissions" method="post" accept-charset="UTF-8">
+      <input type="hidden" name="authenticity_token" value="Wir2INyU7kYdzVwjI8vpIdZGjSyy2HifhQ_EujDUOFYcwFiIwrTf7L5kJJ0FhCTRE_xynmeKrBy2EsF0iYwakA" autocomplete="off">
+
+      <div class="gate-field">
+        <label for="gate-name">Nombre</label>
+        <input type="text" id="gate-name" name="form_submission[name]" placeholder="Nombre" required autocomplete="name">
+      </div>
+      <div class="gate-field">
+        <label for="gate-email">Correo electrónico</label>
+        <input type="email" id="gate-email" name="form_submission[email]" placeholder="Correo electrónico" required autocomplete="email">
+      </div>
+      <input type="hidden" name="kjb_visitor_time_zone" id="kjb-tz" class="kjb-visitor-time-zone" value="">
+
+      <p class="gate-error" id="gate-error">No pudimos confirmar el envío. Igual te desbloqueamos el contenido; si no te llega nuestro correo, escríbenos.</p>
+
+      <button class="gate-submit" type="submit">Ver mi recurso gratuito →</button>
+    </form>
+    <p class="gate-disclaimer">Sin spam. Puedes darte de baja cuando quieras.</p>
+  </div>
+</div>
+
+<main id="contenido">
+  <section class="hero center" id="top">
+    <div class="wrap">
+      <span class="badge-pill">SEO Lab</span>
+      <h1>30 skills de SEO para <span class="accent">Claude Code y otras IAs</span></h1>
+      <p class="lede">Es como tener el método del diplomado De Cero a SEO dentro de tu IA: le pides una auditoría, un keyword research o un brief, y lo hace paso a paso, como lo enseñamos.</p>
+      <p class="note">Gratis, en español y sin saber programar.</p>
+      <div class="stats">
+        <span class="stat"><b>30</b>skills</span>
+        <span class="stat"><b>4</b>agentes</span>
+        <span class="stat"><b>1</b>comando para instalarlas</span>
+        <span class="stat"><b>0</b>números inventados</span>
+      </div>
+      <div class="compat">
+        <span class="compat-label">Funcionan en</span>
+        <span class="tool">Claude Code</span><span class="tool">Cursor</span><span class="tool">VS Code</span><span class="tool">OpenAI Codex</span><span class="tool">GitHub Copilot</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight" id="indice">
+    <div class="wrap">
+      <span class="eyebrow">Todo en una página</span>
+      <h2 class="h-section">De cero a tu primera auditoría</h2>
+      <div class="grid grid-3" style="margin-top:32px;">
+        <a class="n-card" href="#que-son">
+          <span class="n-card__num">01</span>
+          <h3>🤔 Qué son</h3>
+          <p>Explicado en simple, y en qué IAs funcionan.</p>
+          <span class="n-card__go">Ver ↓</span>
+        </a>
+        <a class="n-card" href="#instalar">
+          <span class="n-card__num">02</span>
+          <h3>⬇️ Instálalas</h3>
+          <p>Paso a paso: copiar, pegar y listo.</p>
+          <span class="n-card__go">Ver ↓</span>
+        </a>
+        <a class="n-card" href="#auditoria">
+          <span class="n-card__num">03</span>
+          <h3>🚀 Primera auditoría</h3>
+          <p>Una frase y Claude hace el resto.</p>
+          <span class="n-card__go">Ver ↓</span>
+        </a>
+        <a class="n-card" href="#pedir">
+          <span class="n-card__num">04</span>
+          <h3>💬 Qué pedirle</h3>
+          <p>Frases listas para copiar y usar.</p>
+          <span class="n-card__go">Ver ↓</span>
+        </a>
+        <a class="n-card" href="#skills">
+          <span class="n-card__num">05</span>
+          <h3>🧩 Las 30 skills</h3>
+          <p>Todo lo que pueden hacer por ti.</p>
+          <span class="n-card__go">Ver ↓</span>
+        </a>
+        <a class="n-card" href="#dudas">
+          <span class="n-card__num">06</span>
+          <h3>🛟 Dudas frecuentes</h3>
+          <p>Lo que más nos preguntan.</p>
+          <span class="n-card__go">Ver ↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · Qué son -->
+  <section class="skill" id="que-son">
+    <div class="wrap">
+      <span class="eyebrow">01 · Qué son</span>
+      <div class="skill-head">
+        <span class="skill-icon">🤔</span>
+        <h2>Qué son las SEO Skills</h2>
+      </div>
+
+      <div class="framing">
+        <strong>Piensa en esto así:</strong> una skill es una receta. Tu IA la lee y hace el trabajo paso a paso, siguiendo el método del diplomado. Tú solo le dices qué necesitas, en español y con tus palabras.
+      </div>
+
+      <p class="subhead">Qué hacen por ti</p>
+      <ul class="checklist">
+        <li>Auditan tu web completa y te dicen qué arreglar primero.</li>
+        <li>Investigan keywords y te arman la estrategia de contenidos.</li>
+        <li>Preparan briefs, artículos optimizados, metatítulos y metadescripciones.</li>
+        <li>Analizan a tu competencia y te muestran dónde le puedes ganar.</li>
+        <li>Te entregan un panel visual con todo lo encontrado y los próximos pasos.</li>
+      </ul>
+
+      <div class="tip">
+        <span>🚫</span>
+        <p><strong>Nunca inventan números.</strong> Si falta un dato, como el volumen de una keyword o tus clics en Search Console, te lo piden o lo marcan como pendiente.</p>
+      </div>
+
+      <p class="subhead">En qué IAs funcionan</p>
+      <p>Las skills usan un formato abierto que leen varias herramientas de IA, así que no son solo para Claude Code.</p>
+      <div class="tools">
+        <div class="tool-card is-main"><strong>Claude Code</strong><span>Recomendado. Es donde funcionan los 4 agentes y la auditoría avanza más rápido, con varias tareas a la vez.</span></div>
+        <div class="tool-card"><strong>Cursor</strong><span>Las 30 skills funcionan igual. La auditoría va una tarea a la vez.</span></div>
+        <div class="tool-card"><strong>VS Code y GitHub Copilot</strong><span>Las 30 skills funcionan igual. La auditoría va una tarea a la vez.</span></div>
+        <div class="tool-card"><strong>OpenAI Codex</strong><span>Las 30 skills funcionan igual. La auditoría va una tarea a la vez.</span></div>
+      </div>
+
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- 02 · Instalación -->
+  <section class="skill" id="instalar">
+    <div class="wrap">
+      <span class="eyebrow">02 · Instalación</span>
+      <div class="skill-head">
+        <span class="skill-icon">⬇️</span>
+        <h2>Instálalas paso a paso</h2>
+      </div>
+
+      <p>Este es el camino para Claude Code, el recomendado. Necesitas una computadora con Mac o Windows y un plan de pago de Claude (Pro o superior). No hace falta saber programar: vas a copiar y pegar dos comandos. ¿Usas otra IA? <a href="#otras-ias">Salta a su instalación</a>.</p>
+
+      <div class="step">
+        <h3 class="step-h"><span>1</span>Abre la terminal</h3>
+        <p>Es una ventana donde pegas texto y presionas Enter. En Mac, presiona Cmd + Espacio y escribe “Terminal”. En Windows, busca “PowerShell” en el menú Inicio.</p>
+      </div>
+
+      <div class="step">
+        <h3 class="step-h"><span>2</span>Instala Claude Code</h3>
+        <p>Si ya lo tienes, salta al paso 3. Copia el comando de tu computadora, pégalo en la terminal (Cmd + V en Mac, Ctrl + V en Windows) y presiona Enter. Cuando termine, cierra la terminal y ábrela de nuevo.</p>
+        <div class="prompt-box">
+          <div class="prompt-box__head">
+            <span class="prompt-box__label">Mac</span>
+            <button class="copy-btn" data-copy-target="cc-mac" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span class="copy-btn__text">Copiar</span>
+            </button>
+          </div>
+          <div class="prompt-box__body">
+<pre id="cc-mac">curl -fsSL https://claude.ai/install.sh | bash</pre>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box__head">
+            <span class="prompt-box__label">Windows</span>
+            <button class="copy-btn" data-copy-target="cc-win" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span class="copy-btn__text">Copiar</span>
+            </button>
+          </div>
+          <div class="prompt-box__body">
+<pre id="cc-win">irm https://claude.ai/install.ps1 | iex</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <h3 class="step-h"><span>3</span>Instala las SEO Skills</h3>
+        <p>Ahora pega este otro comando. Tarda unos segundos y termina con el mensaje “Listo”.</p>
+        <div class="prompt-box">
+          <div class="prompt-box__head">
+            <span class="prompt-box__label">Mac</span>
+            <button class="copy-btn" data-copy-target="sk-mac" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span class="copy-btn__text">Copiar</span>
+            </button>
+          </div>
+          <div class="prompt-box__body">
+<pre id="sk-mac">curl -fsSL https://raw.githubusercontent.com/Arianna-Lupi/SEO-Skills/main/install.sh | bash</pre>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box__head">
+            <span class="prompt-box__label">Windows</span>
+            <button class="copy-btn" data-copy-target="sk-win" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span class="copy-btn__text">Copiar</span>
+            </button>
+          </div>
+          <div class="prompt-box__body">
+<pre id="sk-win">irm https://raw.githubusercontent.com/Arianna-Lupi/SEO-Skills/main/install.ps1 | iex</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <h3 class="step-h"><span>4</span>Abre Claude Code</h3>
+        <p>Escribe <code>claude</code> en la terminal y presiona Enter. La primera vez te va a pedir que inicies sesión con tu cuenta de Claude.</p>
+      </div>
+
+      <div class="step">
+        <h3 class="step-h"><span>5</span>Comprueba que todo quedó bien</h3>
+        <p>Dentro de Claude Code escribe <code>/aprendoclub help</code>. Si ves el menú, ya está todo listo.</p>
+      </div>
+
+      <div class="other-ai" id="otras-ias">
+        <h3>¿Usas Cursor, VS Code, Copilot o Codex?</h3>
+        <p>Abre tu proyecto en esa herramienta y abre su terminal (en Cursor y VS Code: menú Terminal → Nueva terminal). Pega el comando de tu computadora y cambia la última palabra según tu herramienta:</p>
+        <ul class="checklist">
+          <li><strong>Cursor:</strong> déjala como está, <code>cursor</code>.</li>
+          <li><strong>VS Code o GitHub Copilot:</strong> cámbiala por <code>copilot</code>.</li>
+          <li><strong>OpenAI Codex:</strong> cámbiala por <code>agents</code>.</li>
+        </ul>
+        <div class="prompt-box">
+          <div class="prompt-box__head">
+            <span class="prompt-box__label">Mac</span>
+            <button class="copy-btn" data-copy-target="otra-mac" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span class="copy-btn__text">Copiar</span>
+            </button>
+          </div>
+          <div class="prompt-box__body">
+<pre id="otra-mac">curl -fsSL https://raw.githubusercontent.com/Arianna-Lupi/SEO-Skills/main/install.sh | bash -s -- --client cursor</pre>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box__head">
+            <span class="prompt-box__label">Windows</span>
+            <button class="copy-btn" data-copy-target="otra-win" onclick="copyPrompt(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span class="copy-btn__text">Copiar</span>
+            </button>
+          </div>
+          <div class="prompt-box__body">
+<pre id="otra-win">&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/Arianna-Lupi/SEO-Skills/main/install.ps1))) -Client cursor</pre>
+          </div>
+        </div>
+        <p style="margin-top:16px;">Las skills quedan guardadas dentro de ese proyecto. Después, pídele a tu IA lo que necesitas con tus palabras.</p>
+      </div>
+
+      <div class="tip">
+        <span>💡</span>
+        <p><strong>¿Algo no salió?</strong> Revisa las <a href="#dudas">dudas frecuentes</a> al final de la página: ahí están los dos errores más comunes y cómo resolverlos.</p>
+      </div>
+
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- 03 · Primer uso -->
+  <section class="skill" id="auditoria">
+    <div class="wrap">
+      <span class="eyebrow">03 · Primer uso</span>
+      <div class="skill-head">
+        <span class="skill-icon">🚀</span>
+        <h2>Tu primera auditoría</h2>
+      </div>
+
+      <p>Con Claude Code abierto, escribe esto y cambia midominio.com por tu web:</p>
+      <div class="prompt-box">
+        <div class="prompt-box__head">
+          <span class="prompt-box__label">En Claude Code</span>
+          <button class="copy-btn" data-copy-target="audit" onclick="copyPrompt(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span class="copy-btn__text">Copiar</span>
+          </button>
+        </div>
+        <div class="prompt-box__body">
+<pre id="audit">/aprendoclub audit midominio.com</pre>
+        </div>
+      </div>
+      <p style="margin-top:18px;">¿Usas otra IA? Pídeselo con tus palabras: “Audita mi web completa: midominio.com”.</p>
+
+      <p class="subhead">Qué va a pasar</p>
+      <ul class="checklist">
+        <li>Primero te hace unas preguntas sobre tu negocio y tu web.</li>
+        <li>Revisa tu sitio por partes, en el orden del diplomado: técnico, arquitectura, keywords y contenido, competencia, búsqueda con IA, plan y reporte.</li>
+        <li>Antes de pasar a cada parte, te pide confirmar. Tú decides cuándo seguir.</li>
+        <li>Al final te abre un panel visual con todo lo encontrado y los próximos pasos.</li>
+      </ul>
+
+      <div class="tip">
+        <span>💡</span>
+        <p><strong>Funciona aunque no tengas nada conectado.</strong> Si no tienes Search Console ni Ahrefs, lo que falte queda marcado como pendiente para que lo completes después.</p>
+      </div>
+
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- 04 · Qué pedirle -->
+  <section class="skill" id="pedir">
+    <div class="wrap">
+      <span class="eyebrow">04 · Ejemplos</span>
+      <div class="skill-head">
+        <span class="skill-icon">💬</span>
+        <h2>Qué le puedes pedir</h2>
+      </div>
+
+      <p>No tienes que aprenderte comandos. Pídele a tu IA lo que necesitas con tus palabras y la skill correcta se activa sola. Toca cualquier frase para copiarla.</p>
+
+      <div class="ask-grid">
+        <div class="ask"><h3>🔎 Auditar una web</h3><button class="cmd" type="button" title="Copiar frase">Audita mi web completa: midominio.com</button></div>
+        <div class="ask"><h3>🔑 Encontrar keywords</h3><button class="cmd" type="button" title="Copiar frase">Ayúdame a encontrar las keywords para mi web de café de especialidad</button></div>
+        <div class="ask"><h3>📝 Planear un artículo</h3><button class="cmd" type="button" title="Copiar frase">Arma el brief para un artículo sobre cómo preparar café</button></div>
+        <div class="ask"><h3>🏷️ Ganar más clics en Google</h3><button class="cmd" type="button" title="Copiar frase">Ármame el título y la descripción para midominio.com/servicios</button></div>
+        <div class="ask"><h3>🥊 Entender a tu competencia</h3><button class="cmd" type="button" title="Copiar frase">¿Quién me gana en Google con “comprar café de especialidad”?</button></div>
+        <div class="ask"><h3>🤖 Aparecer en buscadores con IA</h3><button class="cmd" type="button" title="Copiar frase">¿Cómo aparezco en ChatGPT y en el resumen de IA de Google?</button></div>
+        <div class="ask"><h3>📅 Ordenar el trabajo</h3><button class="cmd" type="button" title="Copiar frase">Arma un plan SEO por meses para midominio.com</button></div>
+        <div class="ask"><h3>💼 Vender tu servicio</h3><button class="cmd" type="button" title="Copiar frase">Un cliente me pidió cotización de SEO, ayúdame con la propuesta</button></div>
+      </div>
+
+      <p style="margin-top:26px;">¿Usas Claude Code y prefieres atajos? Escribe <code>/aprendoclub help</code> y vas a ver el menú de comandos cortos.</p>
+
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- 05 · Catálogo -->
+  <section class="skill" id="skills">
+    <div class="wrap">
+      <span class="eyebrow">05 · Catálogo</span>
+      <div class="skill-head">
+        <span class="skill-icon">🧩</span>
+        <h2>Las 30 skills, por etapa</h2>
+      </div>
+
+      <p>Están ordenadas como el diplomado, de la investigación a la entrega al cliente, y usan los mismos términos que ves en clase: punto dulce, Ojo Clínico, las 10 de Oro y la Plantilla Master.</p>
+
+      <div class="groups">
+        <div class="group">
+          <h3>Investigación <span>6</span></h3>
+          <ul>
+            <li>Investigación de keywords</li>
+            <li>Mapa de palabras clave</li>
+            <li>Intención de búsqueda</li>
+            <li>Análisis de competidores</li>
+            <li>Análisis de la SERP y brechas</li>
+            <li>Estrategia de clusters</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Contenido <span>6</span></h3>
+          <ul>
+            <li>Brief de contenido</li>
+            <li>Redacción optimizada</li>
+            <li>Metatítulos y on-page</li>
+            <li>Datos estructurados (schema)</li>
+            <li>Actualización de contenido</li>
+            <li>Calidad y E-E-A-T</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Técnico <span>9</span></h3>
+          <ul>
+            <li>Inventario de URLs</li>
+            <li>Auditoría técnica</li>
+            <li>Velocidad del sitio</li>
+            <li>Arquitectura y enlaces internos</li>
+            <li>Sitemap y robots</li>
+            <li>Imágenes</li>
+            <li>Reporte de Search Console</li>
+            <li>Canibalización</li>
+            <li>Búsqueda con IA (GEO)</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Enlaces <span>2</span></h3>
+          <ul>
+            <li>Backlinks tóxicos</li>
+            <li>Link building y outreach</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Plan y negocio <span>5</span></h3>
+          <ul>
+            <li>Plan SEO por meses</li>
+            <li>Proyección con Search Console</li>
+            <li>SEO local</li>
+            <li>SEO para tiendas online</li>
+            <li>Propuestas y reportes para clientes</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Cierre <span>2</span></h3>
+          <ul>
+            <li>Conexión con datos de Google en vivo</li>
+            <li>Panel visual con los resultados</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip">
+        <span>🤖</span>
+        <p><strong>Y además, 4 agentes (solo en Claude Code).</strong> Encadenan varias skills para hacer un trabajo completo de punta a punta: keyword research, contenido, auditoría técnica y plan de entrega al cliente.</p>
+      </div>
+
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- 06 · Dudas -->
+  <section class="skill" id="dudas">
+    <div class="wrap">
+      <span class="eyebrow">06 · Ayuda</span>
+      <div class="skill-head">
+        <span class="skill-icon">🛟</span>
+        <h2>Dudas frecuentes</h2>
+      </div>
+
+      <details class="faq">
+        <summary>¿Cuánto cuestan?</summary>
+        <p>Las skills son gratis. Solo necesitas la herramienta de IA donde las vas a usar; en el caso de Claude Code, un plan de pago de Claude (Pro o superior).</p>
+      </details>
+      <details class="faq">
+        <summary>¿Necesito saber programar?</summary>
+        <p>No. Copias dos comandos para instalarlas y después le hablas a tu IA en español, como en un chat.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Funcionan con otras IAs?</summary>
+        <p>Sí. Funcionan en Cursor, VS Code, GitHub Copilot y OpenAI Codex, porque usan un formato de skills abierto que esas herramientas también leen. <a href="#otras-ias">Aquí está cómo instalarlas</a>. Los 4 agentes solo funcionan en Claude Code.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Necesito Ahrefs o Search Console?</summary>
+        <p>No. Funcionan sin conectar nada: si falta un dato, te lo piden. Si más adelante quieres datos de Google en vivo, escribe <code>/configurar-serpapi</code> en Claude Code y te guía paso a paso (SerpApi tiene un plan gratis).</p>
+      </details>
+      <details class="faq">
+        <summary>La terminal dice que “claude” no se reconoce</summary>
+        <p>Cierra la terminal, ábrela de nuevo y vuelve a escribir <code>claude</code>. Si sigue igual, revisa la <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener noreferrer">guía oficial de Anthropic</a>.</p>
+      </details>
+      <details class="faq">
+        <summary>En Windows me sale que “irm” no se reconoce</summary>
+        <p>Abriste CMD en vez de PowerShell. Busca “PowerShell” en el menú Inicio y pega el comando ahí.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Cómo las actualizo?</summary>
+        <p>Vuelve a pegar el mismo comando con el que las instalaste. Tus datos y tus claves se mantienen.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Funcionan en la app normal de Claude?</summary>
+        <p>Están hechas para Claude Code, la versión de Claude que trabaja con los archivos de tu computadora. Así puede guardar tus resultados y armarte el panel al final.</p>
+      </details>
+      <details class="faq">
+        <summary>¿Cómo las desinstalo o las instalo de otra forma?</summary>
+        <p>Todo eso está explicado en el <a href="https://github.com/Arianna-Lupi/SEO-Skills" target="_blank" rel="noopener noreferrer">repositorio de las skills en GitHub</a>, junto con el código.</p>
+      </details>
+
+      <a class="back-to-index" href="#indice">↑ Volver al índice</a>
+    </div>
+  </section>
+
+  <!-- CTA estándar de marca -->
+  <section class="cta-band" id="siguiente-nivel">
+    <div class="wrap">
+      <span class="eyebrow">El siguiente nivel</span>
+      <h2>¿Quieres aprender a hacer esto desde 0?</h2>
+      <p>En aprendoclub aprendes a hacer este trabajo desde cero, con la guía de especialistas en SEO que ya trabajan con clientes. Una skill te da un diagnóstico. Saber leerlo y arreglarlo es lo que te convierte en especialista.</p>
+
+      <div class="cta-panel">
+        <div class="cta-left">
+          <h3>Conviértete en Especialista SEO, <span class="accent">el rol mejor pagado del marketing</span></h3>
+          <ul class="checklist">
+            <li>Aprendes a interpretar una auditoría y priorizar qué arreglar primero</li>
+            <li>Trabajas sobre tu propio sitio o el de un cliente real</li>
+            <li>Te acompañan especialistas que hacen SEO todos los días</li>
+            <li>Sales con un servicio concreto que puedes cobrar</li>
+          </ul>
+        </div>
+        <div class="cta-right">
+          <span class="cta-check">✓</span>
+          <h3>Asesoría gratuita</h3>
+          <p>Agenda una llamada y vemos en qué punto estás y cuál es tu siguiente paso. Sin costo y sin compromiso.</p>
+          <a class="cta-btn" href="https://crm.aprendoclub.com/agendar" target="_blank" rel="noopener noreferrer">Agenda tu asesoría gratuita →</a>
+          <span class="cta-url">crm.aprendoclub.com/agendar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 aprendoclub · Hecho con 💚 para la comunidad SEO
+</footer>
+
+<script>
+  function copyPrompt(btn){
+    var targetId = btn.getAttribute('data-copy-target');
+    var el = document.getElementById(targetId);
+    if(!el) return;
+    var text = el.innerText;
+    function showCopied(){
+      var label = btn.querySelector('.copy-btn__text');
+      var prev = label.textContent;
+      btn.classList.add('copied');
+      label.textContent = '¡Copiado!';
+      setTimeout(function(){
+        btn.classList.remove('copied');
+        label.textContent = prev === '¡Copiado!' ? 'Copiar' : prev;
+      }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showCopied, function(){ fallbackCopy(text, showCopied); });
+    } else { fallbackCopy(text, showCopied); }
+  }
+  function fallbackCopy(text, cb){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); cb();
+    }catch(e){}
+  }
+  function toggleExpand(btn, wrapId){
+    var wrap = document.getElementById(wrapId);
+    var label = btn.querySelector('.expand-toggle__text');
+    var clamped = wrap.classList.toggle('clamped');
+    if(clamped){ label.textContent = 'Mostrar completo'; btn.classList.remove('is-open'); }
+    else{ label.textContent = 'Contraer'; btn.classList.add('is-open'); }
+  }
+
+  /* Frases de la sección 04: tocar = copiar */
+  (function(){
+    var cmds = document.querySelectorAll('.cmd');
+    for(var i = 0; i < cmds.length; i++){
+      cmds[i].addEventListener('click', function(){
+        var b = this;
+        var text = b.textContent.trim();
+        function done(){
+          b.classList.add('copied');
+          setTimeout(function(){ b.classList.remove('copied'); }, 1600);
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+        } else { fallbackCopy(text, done); }
+      });
+    }
+  })();
+
+  /* Gate: envío real al endpoint de Kajabi (form 2149717291) + desbloqueo en la misma página */
+  (function(){
+    var form = document.getElementById('gate-form');
+    var GATE_ENDPOINT = form.getAttribute('action');
+    var gate = document.getElementById('gate');
+    var errorMsg = document.getElementById('gate-error');
+    var main = document.getElementById('contenido');
+    var unlocked = false;
+
+    /* Mismo campo oculto que llena el embed de Kajabi: zona horaria del visitante */
+    try{
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if(tz) document.getElementById('kjb-tz').value = tz;
+    }catch(e){}
+
+    if(main && 'inert' in main) main.inert = true;
+
+    function unlockPage(){
+      if(unlocked) return;
+      unlocked = true;
+      gate.classList.add('is-hidden');
+      document.body.classList.remove('locked');
+      if(main && 'inert' in main) main.inert = false;
+      form.reset();
+      setTimeout(function(){ gate.style.display = 'none'; }, 400);
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = form.querySelector('.gate-submit');
+      var original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      var data = new URLSearchParams(new FormData(form));
+      var failed = false;
+      var failSafe = setTimeout(function(){ unlockPage(); }, 2500);
+
+      fetch(GATE_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
+        .catch(function(){ failed = true; errorMsg.classList.add('show'); })
+        .finally(function(){
+          clearTimeout(failSafe);
+          btn.textContent = original;
+          btn.disabled = false;
+          setTimeout(unlockPage, failed ? 1400 : 0);
+        });
+    });
+  })();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
